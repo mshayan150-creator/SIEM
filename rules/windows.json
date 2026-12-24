@@ -1,0 +1,462 @@
+[
+  {
+    "rule": {
+      "id": "security-log-cleared",
+      "title": "Security audit log cleared",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "1102"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1070.001",
+        "tactic": "Defense Evasion",
+        "technique": "Clear Windows Event Logs"
+      },
+      "risk_score": 90,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "system-log-cleared",
+      "title": "System event log cleared",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.system",
+          "event.code": "104"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1070.001",
+        "tactic": "Defense Evasion",
+        "technique": "Clear Windows Event Logs"
+      },
+      "risk_score": 75,
+      "collector_prerequisite": "existing_system_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "account-created",
+      "title": "Local or domain account created",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4720"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1136",
+        "tactic": "Persistence",
+        "technique": "Create Account"
+      },
+      "risk_score": 55,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "account-enabled",
+      "title": "Account enabled",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4722"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1098",
+        "tactic": "Persistence",
+        "technique": "Account Manipulation"
+      },
+      "risk_score": 45,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "password-reset",
+      "title": "Account password reset attempted",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4724"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1098",
+        "tactic": "Persistence",
+        "technique": "Account Manipulation"
+      },
+      "risk_score": 45,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "local-group-member-added",
+      "title": "Local security group member added",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4732"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1098.007",
+        "tactic": "Persistence",
+        "technique": "Additional Local or Domain Groups"
+      },
+      "risk_score": 60,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "global-group-member-added",
+      "title": "Global security group member added",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4728"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1098.007",
+        "tactic": "Persistence",
+        "technique": "Additional Local or Domain Groups"
+      },
+      "risk_score": 60,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "universal-group-member-added",
+      "title": "Universal security group member added",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4756"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1098.007",
+        "tactic": "Persistence",
+        "technique": "Additional Local or Domain Groups"
+      },
+      "risk_score": 60,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "scheduled-task-created",
+      "title": "Scheduled task created",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4698"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1053.005",
+        "tactic": "Persistence",
+        "technique": "Scheduled Task"
+      },
+      "risk_score": 55,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "scheduled-task-updated",
+      "title": "Scheduled task updated",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4702"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1053.005",
+        "tactic": "Persistence",
+        "technique": "Scheduled Task"
+      },
+      "risk_score": 50,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "service-installed-system",
+      "title": "Service installed",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.system",
+          "event.code": "7045"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1543.003",
+        "tactic": "Persistence",
+        "technique": "Windows Service"
+      },
+      "risk_score": 65,
+      "collector_prerequisite": "existing_system_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "service-installed-security",
+      "title": "Service installation audited",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4697"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1543.003",
+        "tactic": "Persistence",
+        "technique": "Windows Service"
+      },
+      "risk_score": 65,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "audit-policy-changed",
+      "title": "System audit policy changed",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4719"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1562.002",
+        "tactic": "Defense Evasion",
+        "technique": "Disable Windows Event Logging"
+      },
+      "risk_score": 65,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "audit-service-shutdown",
+      "title": "Event logging service shutdown",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "1100"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1562.002",
+        "tactic": "Defense Evasion",
+        "technique": "Disable Windows Event Logging"
+      },
+      "risk_score": 55,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "firewall-rule-deleted",
+      "title": "Firewall rule deleted",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4948"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1562.004",
+        "tactic": "Defense Evasion",
+        "technique": "Disable or Modify System Firewall"
+      },
+      "risk_score": 55,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "firewall-rule-modified",
+      "title": "Firewall rule modified",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4947"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1562.004",
+        "tactic": "Defense Evasion",
+        "technique": "Disable or Modify System Firewall"
+      },
+      "risk_score": 45,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "firewall-rule-added",
+      "title": "Firewall rule added",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4946"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1562.004",
+        "tactic": "Defense Evasion",
+        "technique": "Disable or Modify System Firewall"
+      },
+      "risk_score": 45,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "trust-created",
+      "title": "Domain trust created",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4706"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1484.002",
+        "tactic": "Defense Evasion",
+        "technique": "Trust Modification"
+      },
+      "risk_score": 70,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "trust-modified",
+      "title": "Domain trust modified",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4716"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1484.002",
+        "tactic": "Defense Evasion",
+        "technique": "Trust Modification"
+      },
+      "risk_score": 70,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  },
+  {
+    "rule": {
+      "id": "sid-history-added",
+      "title": "SID history added to account",
+      "detection": {
+        "selection": {
+          "event.dataset": "windows.security",
+          "event.code": "4765"
+        },
+        "condition": "selection"
+      }
+    },
+    "metadata": {
+      "threat": {
+        "id": "T1134.005",
+        "tactic": "Privilege Escalation",
+        "technique": "SID-History Injection"
+      },
+      "risk_score": 80,
+      "collector_prerequisite": "expanded_security_collection",
+      "note": "Activity indicator only; verify provider, audit policy and authorized administrative activity."
+    }
+  }
+]
